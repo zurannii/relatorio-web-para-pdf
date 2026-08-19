@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relatório Executivo Interativo</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* Regras de Impressão / PDF */
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+    
+    @media print {
+      /* Oculta elementos desnecessários na impressão */
+      .no-print {
+        display: none !important;
+      }
+
+      /* Ajustes de layout para folha impressa */
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+      }
+
+      .container-report {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+
+      /* Evita quebras de página no meio de cards e gráficos */
+      .print-card {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        box-shadow: none !important;
+        border: 1px solid #e2e8f0 !important;
+        margin-bottom: 1.5rem !important;
+      }
+
+      /* Força a fidelidade de cores em navegadores baseados em Chromium e WebKit */
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen antialiased selection:bg-indigo-500 selection:text-white">
+
+  <div class="container-report max-w-4xl mx-auto p-4 sm:p-6 md:p-8">
+    
+    <!-- Header Executivo -->
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm mb-6 print-card">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span class="bg-indigo-100 text-indigo-700 text-xs font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+            Relatório Trimestral
+          </span>
+          <span class="text-xs text-slate-400">| Q2 2026</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          Desempenho de Vendas & Impacto
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+          Atualizado em: <span class="font-medium text-slate-700">19 de Agosto de 2026</span>
+        </p>
+      </div>
+
+      <!-- Botão de Impressão (Oculto ao Imprimir) -->
+      <button onclick="window.print()" class="no-print inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-5 py-2.5 rounded-xl transition-all shadow-md hover:shadow-indigo-200 active:scale-95 text-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+        Baixar PDF / Imprimir
+      </button>
+    </header>
+
+    <!-- Grid de KPIs (1 Coluna Mobile, 3 Desktop) -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+      
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm print-card">
+        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Faturamento Total</p>
+        <p class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">R$ 148.500</p>
+        <div class="flex items-center gap-1 text-emerald-600 text-xs font-semibold mt-2">
+          <span>↑ 12.4%</span>
+          <span class="text-slate-400 font-normal">vs. trimestre anterior</span>
+        </div>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm print-card">
+        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Novos Clientes</p>
+        <p class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">1.240</p>
+        <div class="flex items-center gap-1 text-emerald-600 text-xs font-semibold mt-2">
+          <span>↑ 8.1%</span>
+          <span class="text-slate-400 font-normal">meta atingida</span>
+        </div>
+      </div>
+
+      <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm print-card">
+        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Taxa de Conversão</p>
+        <p class="text-2xl sm:text-3xl font-bold text-slate-900 mt-2">3.82%</p>
+        <div class="flex items-center gap-1 text-rose-500 text-xs font-semibold mt-2">
+          <span>↓ 0.3%</span>
+          <span class="text-slate-400 font-normal">estável no mobile</span>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Seção de Texto Executivo (Tipografia Leve e Fluida) -->
+    <article class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm mb-6 print-card">
+      <h2 class="text-lg font-bold text-slate-900 mb-3 border-b border-slate-100 pb-2">
+        Análise de Desempenho
+      </h2>
+      <p class="text-slate-600 leading-relaxed text-sm sm:text-base mb-4">
+        Durante este trimestre, observamos um crescimento expressivo na adoção de canais digitais móveis. Mais de <strong>68% do tráfego total</strong> foi originado via dispositivos móveis, reforçando a necessidade de interfaces ágeis, fluidas e acessíveis.
+      </p>
+      <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+        A otimização no fluxo de visualização permitiu um aumento do engajamento em relatórios executivos e reduziu a taxa de rejeição na leitura de dados estratégicos.
+      </p>
+    </article>
+
+    <!-- Gráfico Interativo -->
+    <section class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm mb-6 print-card">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Evolução Mensal de Vendas</h2>
+          <p class="text-xs text-slate-500">Toque ou passe o mouse nas barras para ver detalhes</p>
+        </div>
+      </div>
+
+      <!-- Container do Canvas Responsivo -->
+      <div class="relative w-full h-64 sm:h-80">
+        <canvas id="salesChart"></canvas>
+      </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="text-center sm:text-left text-xs text-slate-400 py-4 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-2">
+      <p>Documento gerado automaticamente pelo Sistema de Relatórios Web-First.</p>
+      <p class="font-mono">ID: REF-2026-Q2-88B</p>
+    </footer>
+
+  </div>
+
+  <!-- Script de Inicialização do Gráfico -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const ctx = document.getElementById('salesChart').getContext('2d');
+      
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun'],
+          datasets: [{
+            label: 'Vendas (R$)',
+            data: [18500, 22000, 19800, 27400, 25100, 35700],
+            backgroundColor: '#4f46e5',
+            hoverBackgroundColor: '#4338ca',
+            borderRadius: 8,
+            borderSkipped: false
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              display: false
+            },
+            tooltip: {
+              backgroundColor: '#0f172a',
+              titleFont: { size: 13, weight: 'bold' },
+              bodyFont: { size: 12 },
+              padding: 10,
+              displayColors: false,
+              callbacks: {
+                label: function(context) {
+                  return ' Total: R$ ' + context.raw.toLocaleString('pt-BR');
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { font: { size: 12 }, color: '#64748b' }
+            },
+            y: {
+              border: { dash: [4, 4] },
+              grid: { color: '#f1f5f9' },
+              ticks: {
+                font: { size: 11 },
+                color: '#64748b',
+                callback: function(value) {
+                  return 'R$ ' + (value / 1000) + 'k';
+                }
+              }
+            }
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
